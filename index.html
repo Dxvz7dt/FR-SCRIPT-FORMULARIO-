@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FR | SCRIPT - Postulación</title>
+    <style>
+        /* CSS: DISEÑO Y ESTILO */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #ffffff;
+        }
+
+        .container {
+            background: #1a1a1a;
+            border-radius: 15px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            max-width: 850px;
+            width: 100%;
+            overflow: hidden;
+            border: 1px solid #333;
+        }
+
+        .header {
+            background: #5865F2;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 5px;
+            letter-spacing: 2px;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section-title {
+            color: #5865F2;
+            border-bottom: 2px solid #5865F2;
+            margin: 30px 0 15px 0;
+            padding-bottom: 5px;
+            font-size: 1.1em;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ccc;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: #252525;
+            border: 1px solid #444;
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #5865F2;
+            background: #2d2d2d;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 18px;
+            background: #5865F2;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: 0.3s;
+            margin-top: 25px;
+            text-transform: uppercase;
+        }
+
+        .btn-submit:hover {
+            background: #4752C4;
+            transform: translateY(-2px);
+        }
+
+        .btn-submit:disabled {
+            background: #444;
+            cursor: not-allowed;
+        }
+
+        .status-message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .success { background: #2ecc71; color: white; display: block; }
+        .error { background: #e74c3c; color: white; display: block; }
+
+        .required { color: #ff4757; }
+
+        .instruction-box {
+            background: #2c2f33;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            color: #bbb;
+            margin-bottom: 20px;
+            border-left: 4px solid #5865F2;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>🛡️ FR | SCRIPT</h1>
+            <p>Formulario de Reclutamiento - Middleman</p>
+        </div>
+
+        <div class="content">
+            <div class="instruction-box">
+                Bienvenido al sistema de postulación de <b>FR | SCRIPT</b>. Completa todos los campos obligatorios marcados con asterisco (*).
+            </div>
+
+            <form id="middlemanForm">
+                
+                <div class="form-group">
+                    <label>Puesto a solicitar:</label>
+                    <select id="position" disabled>
+                        <option value="Middleman" selected>Middleman (Auto-seleccionado)</option>
+                    </select>
+                </div>
+
+                <div class="section-title">🔹 1. Información personal</div>
+                <div class="form-group">
+                    <label>Nombre: <span class="required">*</span></label>
+                    <input type="text" id="nombre" required placeholder="Tu nombre">
+                </div>
+                <div class="form-group">
+                    <label>Edad: <span class="required">*</span></label>
+                    <input type="number" id="edad" required placeholder="Tu edad">
+                </div>
+                <div class="form-group">
+                    <label>Usuario en redes (Discord, Instagram, etc.): <span class="required">*</span></label>
+                    <input type="text" id="redes" required placeholder="Usuario#0000 / @user">
+                </div>
+                <div class="form-group">
+                    <label>Correo electrónico: <span class="required">*</span></label>
+                    <input type="email" id="correo" required placeholder="ejemplo@correo.com">
+                </div>
+
+                <div class="section-title">🔹 2. Experiencia</div>
+                <div class="form-group">
+                    <label>¿Has sido intermediario antes? (Sí / No)</label>
+                    <select id="exp_si_no">
+                        <option value="No">No</option>
+                        <option value="Sí">Sí</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Si sí, ¿cuánto tiempo llevas haciéndolo?</label>
+                    <input type="text" id="exp_tiempo" placeholder="Ej: 6 meses">
+                </div>
+                <div class="form-group">
+                    <label>¿En qué tipo de intercambios has participado?</label>
+                    <textarea id="exp_tipos" placeholder="Cuentas, items, divisas..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>¿Puedes mostrar pruebas o referencias?</label>
+                    <input type="text" id="exp_pruebas" placeholder="Links de vouches o capturas">
+                </div>
+
+                <div class="section-title">🔹 3. Disponibilidad</div>
+                <div class="form-group">
+                    <label>¿Cuántas horas al día estás disponible? <span class="required">*</span></label>
+                    <input type="text" id="disp_horas" required placeholder="Ej: 5 horas">
+                </div>
+                <div class="form-group">
+                    <label>¿En qué horarios sueles estar activo? <span class="required">*</span></label>
+                    <input type="text" id="disp_horarios" required placeholder="Ej: 4 PM a 10 PM">
+                </div>
+                <div class="form-group">
+                    <label>¿Qué tan rápido respondes normalmente?</label>
+                    <input type="text" id="disp_velocidad" placeholder="Ej: Casi instantáneo">
+                </div>
+
+                <div class="section-title">🔹 4. Responsabilidad y confianza</div>
+                <div class="form-group">
+                    <label>¿Por qué quieres ser intermediario?</label>
+                    <textarea id="conf_porque" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>¿Qué harías si una de las partes intenta estafar?</label>
+                    <textarea id="conf_estafa" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>¿Cómo te aseguras de que ambas partes cumplan?</label>
+                    <textarea id="conf_cumplimiento" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>¿Aceptarías reglas estrictas y supervisión?</label>
+                    <select id="conf_reglas">
+                        <option value="Sí">Sí</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>¿Qué harías si alguien pasa el link a gente externa al trade?</label>
+                    <textarea id="conf_link_ext" required></textarea>
+                </div>
+
+                <div class="section-title">🔹 5. Procedimiento</div>
+                <div class="form-group">
+                    <label>Explica paso a paso cómo harías un intercambio seguro:</label>
+                    <textarea id="proc_pasos" required placeholder="Paso 1, Paso 2..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>¿Qué harías si ocurre un problema durante el intercambio?</label>
+                    <textarea id="proc_problema" required></textarea>
+                </div>
+
+                <div class="section-title">🔹 6. Seguridad</div>
+                <div class="form-group">
+                    <label>¿Guardarías pruebas (capturas, videos) de cada intercambio?</label>
+                    <select id="seg_pruebas">
+                        <option value="Sí">Sí</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>¿Usarías cuentas separadas para seguridad?</label>
+                    <select id="seg_cuentas">
+                        <option value="Sí">Sí</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>¿Cómo protegerías los datos de las personas involucradas?</label>
+                    <input type="text" id="seg_datos" required>
+                </div>
+
+                <div class="section-title">🔹 7. Honestidad</div>
+                <div class="form-group">
+                    <label>¿Has estado involucrado en alguna estafa? (Sí / No)</label>
+                    <select id="hon_estafas">
+                        <option value="No">No</option>
+                        <option value="Sí">Sí</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Si sí, explica:</label>
+                    <textarea id="hon_explicacion"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>¿Aceptas consecuencias si incumples las reglas? <span class="required">*</span></label>
+                    <select id="hon_consecuencias" required>
+                        <option value="Sí, acepto consecuencias">Sí, acepto</option>
+                        <option value="No acepto">No</option>
+                    </select>
+                </div>
+
+                <div id="status" class="status-message"></div>
+                <button type="submit" class="btn-submit" id="submitBtn">Enviar a FR | SCRIPT</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // JAVASCRIPT: LÓGICA DE ENVÍO
+        const WEBHOOK_URL = 'https://discordapp.com/api/webhooks/1486201752465440810/pkC1-X089-mu1B_lAnc9joP0kCDkM9okhz3NVlQT1lG5KEvqHze8wZ0uHOUNANdcklKH';
+
+        document.getElementById('middlemanForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('submitBtn');
+            const status = document.getElementById('status');
+            
+            btn.disabled = true;
+            btn.innerText = "Enviando...";
+
+            const payload = {
+                username: "FR | SCRIPT Bot",
+                embeds: [{
+                    title: "🛡️ NUEVA POSTULACIÓN: FR | SCRIPT",
+                    color: 3447003,
+                    fields: [
+                        { name: "👤 1. Información Personal", value: `**Nombre:** ${document.getElementById('nombre').value}\n**Edad:** ${document.getElementById('edad').value}\n**Redes:** ${document.getElementById('redes').value}\n**Email:** ${document.getElementById('correo').value}`, inline: false },
+                        { name: "📊 2. Experiencia", value: `**¿Fue MM?:** ${document.getElementById('exp_si_no').value}\n**Tiempo:** ${document.getElementById('exp_tiempo').value || 'N/A'}\n**Tipos:** ${document.getElementById('exp_tipos').value || 'N/A'}\n**Pruebas:** ${document.getElementById('exp_pruebas').value || 'N/A'}`, inline: false },
+                        { name: "⏰ 3. Disponibilidad", value: `**Horas:** ${document.getElementById('disp_horas').value}\n**Horarios:** ${document.getElementById('disp_horarios').value}\n**Velocidad:** ${document.getElementById('disp_velocidad').value || 'N/A'}`, inline: false },
+                        { name: "🛡️ 4. Responsabilidad", value: `**¿Por qué?:** ${document.getElementById('conf_porque').value}\n**Ante estafa:** ${document.getElementById('conf_estafa').value}\n**Cumplimiento:** ${document.getElementById('conf_cumplimiento').value}\n**Externos:** ${document.getElementById('conf_link_ext').value}`, inline: false },
+                        { name: "📋 5. Procedimiento", value: `**Pasos:** ${document.getElementById('proc_pasos').value}\n**Problema:** ${document.getElementById('proc_problema').value}`, inline: false },
+                        { name: "🔐 6. Seguridad", value: `**Pruebas:** ${document.getElementById('seg_pruebas').value}\n**Cuentas:** ${document.getElementById('seg_cuentas').value}\n**Protección:** ${document.getElementById('seg_datos').value}`, inline: false },
+                        { name: "⚖️ 7. Honestidad", value: `**Estafas:** ${document.getElementById('hon_estafas').value}\n**Explicación:** ${document.getElementById('hon_explicacion').value || 'Ninguna'}\n**Acepta:** ${document.getElementById('hon_consecuencias').value}`, inline: false }
+                    ],
+                    footer: { text: "Sistema FR | SCRIPT" },
+                    timestamp: new Date()
+                }]
+            };
+
+            try {
+                const response = await fetch(WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    status.innerText = "✅ Postulación enviada correctamente.";
+                    status.className = "status-message success";
+                    document.getElementById('middlemanForm').reset();
+                } else { throw new Error(); }
+            } catch (err) {
+                status.innerText = "❌ Error al enviar. Verifica la configuración.";
+                status.className = "status-message error";
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Enviar a FR | SCRIPT";
+            }
+        });
+    </script>
+</body>
+</html>
